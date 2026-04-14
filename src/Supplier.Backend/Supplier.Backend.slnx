@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/1 - Presentation/">
+    <Project Path="Supplier.Backend.csproj" />
+  </Folder>
+  <Folder Name="/2 - Application/">
+    <Project Path="../Supplier.Application/Supplier.Application.csproj" Id="303c8923-1e0e-4687-93c2-e31d3a99853e" />
+  </Folder>
+  <Folder Name="/3 - Domain/">
+    <Project Path="../Supplier.Domain/Supplier.Domain.csproj" Id="5874dc12-10da-4d16-82b7-cbdad87fcf13" />
+  </Folder>
+  <Folder Name="/4 - Infrastructure/">
+    <Project Path="../Supplier.Infrastructure/Supplier.Infrastructure.csproj" Id="a7a4e227-f46e-4030-9bd0-278d58410e68" />
+  </Folder>
+</Solution>
