@@ -8,6 +8,6 @@ namespace Supplier.Application.Interfaces
     public interface ICustomerApplication
     {
         Task<IEnumerable<CustomerReponse>> GetAllAsync(CancellationToken cancellationToken);
-        Task<bool> CreateAsync(CreateCustomerRequest customer, CancellationToken cancellationToken);
+        Task<bool> CreateAsync(CreateCustomerRequest request, CancellationToken cancellationToken);
     }
 }

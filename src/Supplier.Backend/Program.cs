@@ -5,6 +5,7 @@ using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
 using Supplier.Application;
 using Supplier.Application.DTOs;
+using Supplier.Application.DTOs.Request;
 using Supplier.Application.Interfaces;
 using Supplier.Application.Validators;
 using Supplier.Backend.Middleware;
@@ -81,6 +82,7 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddScoped<IValidator<CreateUserRequest>, CreateUserValidator>();
 builder.Services.AddScoped<IValidator<AuthRequest>, AuthValidator>();
 builder.Services.AddScoped<IValidator<CreateCustomerRequest>, CreateCustomerValidator>();
+builder.Services.AddScoped<IValidator<TransactionRequest>, TransactionValidator>();
 
 var mongoSettings = builder.Configuration.GetSection("MongoDb");
 
@@ -99,9 +101,11 @@ builder.Services.AddScoped<IMongoDatabase>(sp =>
 builder.Services.AddScoped<IUsersApplication, UsersApplication>();
 builder.Services.AddScoped<IAuthApplication, AuthApplication>();
 builder.Services.AddScoped<ICustomerApplication, CustomerApplication>();
+builder.Services.AddScoped<ITransactionApplication, TransactionApplication>();
 
 builder.Services.AddScoped<IUsersRepository, UsersRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
 
 var app = builder.Build();
 

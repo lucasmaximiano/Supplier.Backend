@@ -30,16 +30,16 @@ public class CustomerApplication(
 
         await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
-        CustomerEntity? customerExists = await _customerRepository
+        CustomerEntity? customer = await _customerRepository
             .GetCustomerByCpfAsync(request.Cpf, cancellationToken);
 
-        if (customerExists is not null)
+        if (customer is not null)
         {
             _logger.LogWarning("CPF já cadastrado {Cpf}", request.Cpf);
             return false;
         }
 
-        var customer = new CustomerEntity
+        CustomerEntity newCustomer = new()
         {
             Id = Guid.NewGuid(),
             Name = request.Name,
@@ -47,11 +47,11 @@ public class CustomerApplication(
             MaxAmount = request.MaxAmount
         };
 
-        await _customerRepository.CreateAsync(customer, cancellationToken);
+        await _customerRepository.CreateAsync(newCustomer, cancellationToken);
 
         _cache.Remove(CACHE_KEY);
 
-        _logger.LogInformation("Cliente criado {CustomerId}", customer.Id);
+        _logger.LogInformation("Cliente criado {CustomerId}", newCustomer.Id);
 
         return true;
     }

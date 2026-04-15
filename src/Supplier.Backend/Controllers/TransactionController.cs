@@ -1,15 +1,42 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Supplier.Application.DTOs.Request;
+using Supplier.Application.Interfaces;
 
 namespace Supplier.Backend.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
     [Produces("application/json")]
-    public class TransactionController
+    public class TransactionController(ITransactionApplication transactionApplication) : ControllerBase
     {
-        public TransactionController()
+        private readonly ITransactionApplication _transactionApplication = transactionApplication;
+
+        /// <summary>
+        /// Cria uma nova transação
+        /// </summary>
+        /// <param name="request">Dados para criação da transação</param>
+        /// <response code="201">Cliente criado com sucesso</response>
+        /// <response code="400">Dados inválidos</response>
+        [HttpPost]
+        [Authorize]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> Create(
+            [FromBody] TransactionRequest request,
+            CancellationToken cancellationToken)
         {
-                
+            Guid? result = await _transactionApplication.CreateAsync(request, cancellationToken);
+
+            if (result is null)
+                return StatusCode(StatusCodes.Status201Created);
+
+            return BadRequest(new ProblemDetails
+            {
+                Title = "Erro ao criar transação",
+                Detail = "Não foi possível criar a transação",
+                Status = StatusCodes.Status400BadRequest
+            });
         }
     }
 }

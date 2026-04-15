@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Supplier.Application.DTOs.Request;
 
 namespace Supplier.Application.Interfaces
 {
-    internal interface ITransactionApplication
+    public interface ITransactionApplication
     {
+        Task<Guid?> CreateAsync(TransactionRequest request, CancellationToken cancellationToken);
     }
 }
