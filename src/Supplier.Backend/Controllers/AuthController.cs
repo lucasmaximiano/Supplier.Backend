@@ -1,20 +1,17 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Supplier.Application.DTOs;
+using Supplier.Application.DTOs.Response;
 using Supplier.Application.Interfaces;
 
 namespace Supplier.Backend.Controllers
 {
     [ApiController]
-    [Route("api/auth")]
+    [Route("api/[controller]")]
     [Produces("application/json")]
-    public class AuthController : ControllerBase
+    public class AuthController(IAuthApplication authApplication) : ControllerBase
     {
-        private readonly IAuthApplication _authApplication;
-
-        public AuthController(IAuthApplication authApplication)
-        {
-            _authApplication = authApplication;
-        }
+        private readonly IAuthApplication _authApplication = authApplication;
 
         /// <summary>
         /// Realiza autenticação do usuário
@@ -24,13 +21,16 @@ namespace Supplier.Backend.Controllers
         /// <response code="200">Autenticado com sucesso</response>
         /// <response code="401">Credenciais inválidas</response>
         [HttpPost]
+        [AllowAnonymous]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<IActionResult> LoginAsync([FromBody] AuthRequest request)
+        public async Task<IActionResult> LoginAsync(
+            [FromBody] AuthRequest request,
+            CancellationToken cancellationToken)
         {
-            string accessToken = await _authApplication.LoginAsync(request);
+            AccessTokenResponse? accessToken = await _authApplication.LoginAsync(request, cancellationToken);
 
-            if (accessToken == null)
+            if (accessToken == default)
                 return Unauthorized("Usuário ou senha inválidos");
 
             return Ok(accessToken);

@@ -8,11 +8,11 @@ namespace Supplier.Application.Validators
         public AuthValidator()
         {
             RuleFor(x => x.Email)
-                .NotEmpty()
-                .EmailAddress();
+                .NotEmpty().WithMessage("Email is required")
+                .EmailAddress().WithMessage("Email format is invalid");
 
             RuleFor(x => x.Password)
-                .NotEmpty();
+                .NotEmpty().WithMessage("Password is required");
         }
     }
 }

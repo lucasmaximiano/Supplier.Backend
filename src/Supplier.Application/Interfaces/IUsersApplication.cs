@@ -4,6 +4,6 @@ namespace Supplier.Application.Interfaces
 {
     public interface IUsersApplication
     {
-        Task<bool> CreateAsync(CreateUserRequest request);
+        Task<bool> CreateAsync(CreateUserRequest request, CancellationToken cancellationToken);
     }
 }

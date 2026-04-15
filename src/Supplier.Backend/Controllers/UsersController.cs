@@ -1,22 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Supplier.Application;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Supplier.Application.DTOs;
 using Supplier.Application.Interfaces;
 
 namespace Supplier.Backend.Controllers
 {
     [ApiController]
-    [Route("api/users")]
+    [Route("api/[controller]")]
     [Produces("application/json")]
-    public class UsersController : ControllerBase
+    public class UsersController(IUsersApplication usersApplication) : ControllerBase
     {
-
-        private readonly IUsersApplication _usersApplication;
-
-        public UsersController(IUsersApplication usersApplication)
-        {
-            _usersApplication = usersApplication;
-        }
+        private readonly IUsersApplication _usersApplication = usersApplication;
 
         /// <summary>
         /// Cria um novo usuário
@@ -25,11 +19,14 @@ namespace Supplier.Backend.Controllers
         /// <response code="201">Usuário criado com sucesso</response>
         /// <response code="400">Dados inválidos</response>
         [HttpPost]
+        [AllowAnonymous]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> CreateAsync([FromBody] CreateUserRequest request)
+        public async Task<IActionResult> CreateAsync(
+            [FromBody] CreateUserRequest request, 
+            CancellationToken cancellationToken)
         {
-            var result = await _usersApplication.CreateAsync(request);
+            bool result = await _usersApplication.CreateAsync(request, cancellationToken);
 
             if (result)
                 return StatusCode(StatusCodes.Status201Created);

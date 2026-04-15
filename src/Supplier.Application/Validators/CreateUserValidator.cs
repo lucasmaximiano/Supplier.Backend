@@ -8,12 +8,12 @@ namespace Supplier.Application.Validators
         public CreateUserValidator()
         {
             RuleFor(x => x.Email)
-                .NotEmpty()
-                .EmailAddress();
+                .NotEmpty().WithMessage("Email is required")
+                .EmailAddress().WithMessage("Email format is invalid");
 
             RuleFor(x => x.Password)
-                .NotEmpty()
-                .MinimumLength(6);
+                .NotEmpty().WithMessage("Password is required")
+                .MinimumLength(6).WithMessage("Password must be at least 6 characters long");
         }
     }
 }

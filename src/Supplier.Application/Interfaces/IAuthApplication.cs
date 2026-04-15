@@ -1,9 +1,10 @@
 ﻿using Supplier.Application.DTOs;
+using Supplier.Application.DTOs.Response;
 
 namespace Supplier.Application.Interfaces
 {
     public interface IAuthApplication
     {
-        Task<string> LoginAsync(AuthRequest request);
+        Task<AccessTokenResponse?> LoginAsync(AuthRequest request, CancellationToken cancellationToken);
     }
 }
