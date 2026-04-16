@@ -28,7 +28,7 @@ namespace Supplier.Tests.Application
         }
 
         [Fact]
-        public async Task Should_CreateAsync_CustomerNotFound_Returns_Success()
+        public async Task Should_CreateAsync_CustomerNotFound_Returns_Error()
         {
             // Arrange
             var request = new TransactionRequest
@@ -60,7 +60,7 @@ namespace Supplier.Tests.Application
         }
 
         [Fact]
-        public async Task Should_CreateAsync_SimulationAmountGreaterThanMaxAmount_Returns_Success()
+        public async Task Should_CreateAsync_SimulationAmountGreaterThanMaxAmount_Returns_Error()
         {
             // Arrange
             var request = new TransactionRequest
