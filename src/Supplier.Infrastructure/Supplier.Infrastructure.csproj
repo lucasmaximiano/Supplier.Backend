@@ -8,9 +8,11 @@
 
   <ItemGroup>
     <PackageReference Include="MongoDB.Driver" Version="3.7.1" />
+	<PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Supplier.Application\Supplier.Application.csproj" />
     <ProjectReference Include="..\Supplier.Domain\Supplier.Domain.csproj" />
   </ItemGroup>
 

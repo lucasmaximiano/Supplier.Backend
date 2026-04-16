@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
+using RabbitMQ.Client;
 using Supplier.Application;
 using Supplier.Application.DTOs;
 using Supplier.Application.DTOs.Request;
@@ -53,6 +54,20 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
+
+builder.Services.AddSingleton<IConnection>(sp =>
+{
+    var factory = new ConnectionFactory
+    {
+        HostName = "localhost",
+        UserName = "guest",
+        Password = "guest"
+    };
+
+    return factory.CreateConnection();
+});
+
+
 var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!);
 
 builder.Services.AddAuthentication(options =>
@@ -102,6 +117,8 @@ builder.Services.AddScoped<IUsersApplication, UsersApplication>();
 builder.Services.AddScoped<IAuthApplication, AuthApplication>();
 builder.Services.AddScoped<ICustomerApplication, CustomerApplication>();
 builder.Services.AddScoped<ITransactionApplication, TransactionApplication>();
+
+builder.Services.AddScoped<IMessageProducer, MessageProducer>();
 
 builder.Services.AddScoped<IUsersRepository, UsersRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();

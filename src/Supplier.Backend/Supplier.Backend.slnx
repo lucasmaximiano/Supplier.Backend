@@ -11,4 +11,7 @@
   <Folder Name="/4 - Infrastructure/">
     <Project Path="../Supplier.Infrastructure/Supplier.Infrastructure.csproj" Id="a7a4e227-f46e-4030-9bd0-278d58410e68" />
   </Folder>
+  <Folder Name="/5 - Tests/">
+    <Project Path="../Supplier.Tests/Supplier.Tests.csproj" Id="13738fb9-8ddd-437d-a155-079d49f4d4cb" />
+  </Folder>
 </Solution>

@@ -11,5 +11,10 @@ namespace Supplier.Domain.Entities
         public required string Name { get; set; }
         public required string Cpf { get; set; }
         public decimal MaxAmount { get; set; }
+
+        public void DebitTransaction(decimal simulationAmount)
+        {
+            MaxAmount = MaxAmount - simulationAmount;
+        }
     }
 }

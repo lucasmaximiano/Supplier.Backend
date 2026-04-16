@@ -34,7 +34,7 @@ public class CustomerController(ICustomerApplication customerApplication) : Cont
 
         return BadRequest(new ProblemDetails
         {
-            Title = "Erro ao criar cliente",
+            Title = "Erro cliente já cadastrado",
             Detail = "Não foi possível criar o cliente",
             Status = StatusCodes.Status400BadRequest
         });

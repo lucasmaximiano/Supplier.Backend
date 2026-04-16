@@ -22,19 +22,19 @@ namespace Supplier.Backend.Controllers
         [Authorize]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> Create(
+        public async Task<IActionResult> CreateAsync(
             [FromBody] TransactionRequest request,
             CancellationToken cancellationToken)
         {
             Guid? result = await _transactionApplication.CreateAsync(request, cancellationToken);
 
-            if (result is null)
+            if (result is not null)
                 return StatusCode(StatusCodes.Status201Created);
 
             return BadRequest(new ProblemDetails
             {
                 Title = "Erro ao criar transação",
-                Detail = "Não foi possível criar a transação",
+                Detail = "Valor solicitado superior ao limite ou cliente não cadastrado",
                 Status = StatusCodes.Status400BadRequest
             });
         }
