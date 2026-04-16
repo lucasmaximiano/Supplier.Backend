@@ -56,7 +56,8 @@ public class CustomerApplication(
         return true;
     }
 
-    public async Task<IEnumerable<CustomerReponse>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IEnumerable<CustomerReponse>> GetAllAsync(
+        CancellationToken cancellationToken)
     {
         if (_cache.TryGetValue(CACHE_KEY, out List<CustomerReponse>? cachedCustomers))
             return cachedCustomers!;
@@ -65,7 +66,7 @@ public class CustomerApplication(
 
         IEnumerable<CustomerEntity> customers = await _customerRepository.GetAllAsync(cancellationToken);
 
-        IEnumerable<CustomerReponse> result = [.. customers.Select(c => new CustomerReponse
+        List<CustomerReponse> result = [.. customers.Select(c => new CustomerReponse
         {
             Id = c.Id,
             Name = c.Name,

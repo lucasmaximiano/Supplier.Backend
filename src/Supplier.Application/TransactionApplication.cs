@@ -21,7 +21,9 @@ namespace Supplier.Application
         private readonly IValidator<TransactionRequest> _validator = validator;
         private readonly ILogger<TransactionApplication> _logger = logger;
 
-        public async Task<Guid?> CreateAsync(TransactionRequest request, CancellationToken cancellationToken)
+        public async Task<Guid?> CreateAsync(
+            TransactionRequest request, 
+            CancellationToken cancellationToken)
         {
             _logger.LogInformation("Iniciando criação de transação para CustomerId {CustomerId}", request.CustomerId);
 
@@ -57,9 +59,7 @@ namespace Supplier.Application
 
             await _customerRepository.UpdateAsync(customer, cancellationToken);
 
-            _logger.LogInformation(
-                 "Saldo atualizado com sucesso para CustomerId {CustomerId}",
-                 request.CustomerId);
+            _logger.LogInformation("Saldo atualizado com sucesso para CustomerId {CustomerId}", request.CustomerId);
 
             await _messageProducer.PublishAsync(new TransactionIntegrationEvent { CustomerId = customer.Id }, cancellationToken);
 

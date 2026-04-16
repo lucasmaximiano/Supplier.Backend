@@ -16,7 +16,9 @@ namespace Supplier.Application
         private readonly IUsersRepository _usersRepository = usersRepository;
         private readonly ILogger<UsersApplication> _logger = logger;
 
-        public async Task<bool> CreateAsync(CreateUserRequest request, CancellationToken cancellationToken)
+        public async Task<bool> CreateAsync(
+            CreateUserRequest request, 
+            CancellationToken cancellationToken)
         {
             _logger.LogInformation("Iniciando criação de usuário com email {Email}", request.Email);
 

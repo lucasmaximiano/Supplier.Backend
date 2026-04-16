@@ -4,20 +4,15 @@ using Supplier.Domain.Interfaces;
 using System.Text;
 using System.Text.Json;
 
-public class MessageProducer : IMessageProducer
+public class MessageProducer(IConnection connection) : IMessageProducer
 {
-    private readonly IConnection _connection;
-
-    public MessageProducer(IConnection connection)
-    {
-        _connection = connection;
-    }
+    private readonly IConnection _connection = connection;
 
     public Task PublishAsync(TransactionIntegrationEvent message, CancellationToken cancellationToken)
     {
         using var channel = _connection.CreateModel();
 
-        const string queueName = "transaction-created";
+        const string queueName = "CUSTOMER_QUEUE";
 
         channel.QueueDeclare(
             queue: queueName,

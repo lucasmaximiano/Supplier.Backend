@@ -24,7 +24,9 @@ public class AuthApplication(
     private readonly IConfiguration _configuration = configuration;
     private readonly ILogger<AuthApplication> _logger = logger;
 
-    public async Task<AccessTokenResponse?> LoginAsync(AuthRequest request, CancellationToken cancellationToken)
+    public async Task<AccessTokenResponse?> LoginAsync(
+        AuthRequest request, 
+        CancellationToken cancellationToken)
     {
         _logger.LogInformation("Iniciando login para o email {Email}", request.Email);
 
@@ -54,7 +56,8 @@ public class AuthApplication(
         return new AccessTokenResponse { Token = token };
     }
 
-    private string GenerateToken(UserEntity user)
+    private string GenerateToken(
+        UserEntity user)
     {
         _logger.LogDebug("Gerando token para o usuário {UserId}", user.Id);
 

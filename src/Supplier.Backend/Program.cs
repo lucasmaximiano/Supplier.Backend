@@ -54,7 +54,6 @@ builder.Services.AddSwaggerGen(options =>
         });
 });
 
-
 builder.Services.AddSingleton<IConnection>(sp =>
 {
     var factory = new ConnectionFactory
@@ -66,7 +65,6 @@ builder.Services.AddSingleton<IConnection>(sp =>
 
     return factory.CreateConnection();
 });
-
 
 var key = Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!);
 
@@ -94,11 +92,6 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-builder.Services.AddScoped<IValidator<CreateUserRequest>, CreateUserValidator>();
-builder.Services.AddScoped<IValidator<AuthRequest>, AuthValidator>();
-builder.Services.AddScoped<IValidator<CreateCustomerRequest>, CreateCustomerValidator>();
-builder.Services.AddScoped<IValidator<TransactionRequest>, TransactionValidator>();
-
 var mongoSettings = builder.Configuration.GetSection("MongoDb");
 
 builder.Services.AddSingleton<IMongoClient>(sp =>
@@ -112,6 +105,11 @@ builder.Services.AddScoped<IMongoDatabase>(sp =>
     var databaseName = mongoSettings["Database"];
     return client.GetDatabase(databaseName);
 });
+
+builder.Services.AddScoped<IValidator<CreateUserRequest>, CreateUserValidator>();
+builder.Services.AddScoped<IValidator<AuthRequest>, AuthValidator>();
+builder.Services.AddScoped<IValidator<CreateCustomerRequest>, CreateCustomerValidator>();
+builder.Services.AddScoped<IValidator<TransactionRequest>, TransactionValidator>();
 
 builder.Services.AddScoped<IUsersApplication, UsersApplication>();
 builder.Services.AddScoped<IAuthApplication, AuthApplication>();
